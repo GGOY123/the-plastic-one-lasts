@@ -58,6 +58,8 @@ function assertValidLine(line: string): void {
 }
 
 function writeEntry(line: string): void {
+  // Validate before touching /output so a bad assembly can
+  // never leave a partial or out-of-format entry behind.
   assertValidLine(line);
   mkdirSync("/output", { recursive: true });
   writeFileSync("/output/entry.txt", line + "\n", "utf8");
