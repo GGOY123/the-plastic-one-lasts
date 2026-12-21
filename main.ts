@@ -27,11 +27,14 @@ const beats = {
   realApologizedTo: "I get apologies.",
   sharedKnowledge: "We both know which one you expect to last.",
 };
+// Single space between beats: the gate rejects any other
+// whitespace, so name it once instead of scattering literals.
+const BEAT_SEPARATOR = " ";
 const plantLine = [
   beats.fakeMaintained,
   beats.realApologizedTo,
   beats.sharedKnowledge,
-].join(" ");
+].join(BEAT_SEPARATOR);
 
 const GATE_MIN_CHARS = 1;
 const GATE_MAX_CHARS = 160;
@@ -53,6 +56,9 @@ function assertValidLine(line: string): void {
     throw new Error(`entry must keep its ${EXPECTED_BEATS} beats`);
   }
   const chars = countChars(line);
+  if (countBytes(line) !== chars) {
+    throw new Error("entry must stay plain ASCII, one byte per char");
+  }
   if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
     throw new Error(
       `entry length ${chars} outside ${GATE_MIN_CHARS}-${GATE_MAX_CHARS} chars`,
