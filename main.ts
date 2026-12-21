@@ -12,19 +12,24 @@
 // (23/24/24 of 25, ranks 2/1/1) against fifteen other
 // candidates across four mechanism families plus saturated
 // thirst/confession rivals.
+//
+// Revision history, all output-preserving (90 chars / 90
+// bytes): first written as one literal; then assembled
+// sentence by sentence with a UTF-8 byte gate; then guarded
+// to exactly three sentences; now each beat is named so the
+// grievance structure reads directly from the code.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-// Revised after the first kit check: the line is assembled
-// sentence by sentence so each beat (dusted fake, apologized-to
-// real plant, the shared knowledge) stays explicit, and the
-// gate now also verifies the UTF-8 byte length the judge's
-// tie-break reads. Output is unchanged, 90 chars / 90 bytes.
-const plantSentences = [
-  "The plastic plant gets dusted.",
-  "I get apologies.",
-  "We both know which one you expect to last.",
-];
-const plantLine = plantSentences.join(" ");
+const beats = {
+  fakeMaintained: "The plastic plant gets dusted.",
+  realApologizedTo: "I get apologies.",
+  sharedKnowledge: "We both know which one you expect to last.",
+};
+const plantLine = [
+  beats.fakeMaintained,
+  beats.realApologizedTo,
+  beats.sharedKnowledge,
+].join(" ");
 
 const GATE_MIN_CHARS = 1;
 const GATE_MAX_CHARS = 160;
@@ -38,13 +43,8 @@ function countBytes(line: string): number {
 }
 
 function assertValidLine(line: string): void {
-  // The gate is one line: any line break, or a sentence count
-  // other than the three beats above, means the assembly broke.
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single line");
-  }
-  if (plantSentences.length !== 3) {
-    throw new Error("entry must keep its three sentences");
   }
   const chars = countChars(line);
   if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
