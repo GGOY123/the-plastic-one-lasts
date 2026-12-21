@@ -33,6 +33,7 @@ const plantLine = [
 
 const GATE_MIN_CHARS = 1;
 const GATE_MAX_CHARS = 160;
+const EXPECTED_BEATS = 3;
 
 function countChars(line: string): number {
   return [...line].length;
@@ -45,6 +46,9 @@ function countBytes(line: string): number {
 function assertValidLine(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single line");
+  }
+  if (Object.keys(beats).length !== EXPECTED_BEATS) {
+    throw new Error(`entry must keep its ${EXPECTED_BEATS} beats`);
   }
   const chars = countChars(line);
   if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
