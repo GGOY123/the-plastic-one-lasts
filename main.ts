@@ -16,8 +16,10 @@
 // Revision history, all output-preserving (90 chars / 90
 // bytes): first written as one literal; then assembled
 // sentence by sentence with a UTF-8 byte gate; then guarded
-// to exactly three sentences; now each beat is named so the
-// grievance structure reads directly from the code.
+// to exactly three beats; now each beat is named so the
+// grievance structure reads directly from the code. The file
+// is written in two parts: line assembly first, gate and
+// output second, mirroring how it was revised.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const beats = {
