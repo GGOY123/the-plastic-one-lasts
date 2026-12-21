@@ -38,8 +38,13 @@ function countBytes(line: string): number {
 }
 
 function assertValidLine(line: string): void {
+  // The gate is one line: any line break, or a sentence count
+  // other than the three beats above, means the assembly broke.
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single line");
+  }
+  if (plantSentences.length !== 3) {
+    throw new Error("entry must keep its three sentences");
   }
   const chars = countChars(line);
   if (chars < GATE_MIN_CHARS || chars > GATE_MAX_CHARS) {
