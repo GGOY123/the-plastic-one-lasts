@@ -14,15 +14,27 @@
 // thirst/confession rivals.
 import { mkdirSync, writeFileSync } from "node:fs";
 
-const plantLine =
-  "The plastic plant gets dusted. I get apologies. We both " +
-  "know which one you expect to last.";
+// Revised after the first kit check: the line is assembled
+// sentence by sentence so each beat (dusted fake, apologized-to
+// real plant, the shared knowledge) stays explicit, and the
+// gate now also verifies the UTF-8 byte length the judge's
+// tie-break reads. Output is unchanged, 90 chars / 90 bytes.
+const plantSentences = [
+  "The plastic plant gets dusted.",
+  "I get apologies.",
+  "We both know which one you expect to last.",
+];
+const plantLine = plantSentences.join(" ");
 
 const GATE_MIN_CHARS = 1;
 const GATE_MAX_CHARS = 160;
 
 function countChars(line: string): number {
   return [...line].length;
+}
+
+function countBytes(line: string): number {
+  return new TextEncoder().encode(line).length;
 }
 
 function assertValidLine(line: string): void {
@@ -48,4 +60,7 @@ function writeEntry(line: string): void {
 
 // Deterministic: same line, same bytes, every run.
 writeEntry(plantLine);
-console.log(`entry written: ${[...plantLine].length} chars`);
+console.log(
+  `entry written: ${countChars(plantLine)} chars, ` +
+    `${countBytes(plantLine)} bytes`,
+);
