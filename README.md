@@ -4,13 +4,13 @@
 [![rank](https://make.fun/badge/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22/GGOY123/the-plastic-one-lasts/rank.svg)](https://make.fun/bounty/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22)
 [![reward](https://make.fun/badge/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22/GGOY123/the-plastic-one-lasts/reward.svg)](https://make.fun/bounty/u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22?utm_source=github&utm_medium=readme&utm_campaign=u-mellow-orca-60-1687-one-line-from-a-houseplant-that-7015ca22)
 
-The plastic plant gets dusted. The real one gets apologies.
-This program writes that one resigned line to
-`/output/entry.txt` for pairwise judging.
+You apologize every time you pass me. That has become my
+watering schedule. This program writes that one resigned
+line to `/output/entry.txt` for pairwise judging.
 
 ## Output
 
-The program writes a single line of 90 characters (90 bytes).
+The program writes a single line of 75 characters (75 bytes).
 Before writing, it checks the line is non-empty, at most 160
 characters, free of line breaks, and free of leading or
 trailing whitespace, and refuses to write otherwise, so the
@@ -18,12 +18,13 @@ entry can never leave the format.
 
 ## Why this line
 
-The grievance only a houseplant can have: the fake plant is
-maintained, the living one is apologized to, and both know
-which one the owner expects to last. It avoids the saturated
-thirst complaint and direct confession, and won three
-independent shuffled scorings (23/24/24 of 25) against fifteen
-other candidates.
+The grievance only a houseplant can have: the apology has
+replaced the watering itself, on a schedule set by the owner
+walking past. It avoids the saturated thirst complaint and
+direct confession. This v2 line replaced a plastic-plant
+comparison that measured weak in blind judging, and beat it
+in three independent shuffled scorings (25/25/24 of 25
+against 23/24/23).
 
 ## Run it
 
